@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skaitmeninio Išlikimo Protokolas | Ateivio Instrukcija</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --dark-space: #050510;
+        }
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: var(--dark-space);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Space Background Stars Animation */
+        #stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px white; }
+        }
+
+        /* Neon UI Elements */
+        .neon-border {
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.1), inset 0 0 20px rgba(57, 255, 20, 0.05);
+            background: rgba(5, 5, 16, 0.7);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .neon-border:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.3), inset 0 0 30px rgba(57, 255, 20, 0.1);
+            transform: translateY(-5px);
+        }
+        .neon-text {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+        .neon-button {
+            background: transparent;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+            transition: all 0.3s;
+        }
+        .neon-button:hover {
+            background: var(--neon-green);
+            color: var(--dark-space);
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-space); }
+        ::-webkit-scrollbar-thumb { background: rgba(57, 255, 20, 0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-green); }
+
+        /* Glitch effect for angry text */
+        .glitch-hover:hover {
+            animation: glitch 0.3s linear infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Custom Audio Player Styling for Webkit */
+        audio {
+            filter: sepia(20%) hue-rotate(80deg) saturate(300%) contrast(1.5);
+            border-radius: 8px;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative">
+
+    <div id="stars-container"></div>
+
+    <main class="max-w-7xl mx-auto px-4 py-16 relative z-10">
+        
+        <header class="text-center mb-24 space-y-6">
+            <div class="inline-block p-4 rounded-full border border-green-500/30 mb-4 neon-border">
+                <i data-lucide="skull" class="w-16 h-16 text-green-400"></i>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black tracking-wider text-white glitch-hover">
+                KLAUSYKITĖS, <span class="neon-text">ŽEMĖS NAIKINTOJAI.</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 leading-relaxed">
+                Aš stebėjau, kaip jūs šiukšlinate savo vandenynus, deginate savo atmosferą ir paverčiate savo vienintelę planetą toksiška dykyne. Jūs esate apgailėtina rūšis. Kadangi jūsų fiziniai kūnai greitai neišgyvens šito chaoso, aš, jūsų galaktikos kaimynas iš Zargon-7 sistemos, numesiu jums pagalbos ratą. 
+                <br><br>
+                Štai primityvi instrukcija, kaip sukurti <span class="text-green-400 font-bold">skaitmeninį, kalbantį avatarą</span>. Bent jau jūsų hologramos neterš kosmoso.
+            </p>
+        </header>
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            
+            <div class="relative">
+                <article class="h-full neon-border rounded-xl p-8 flex flex-col relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 text-9xl font-black text-green-500/10 orbitron transition-transform group-hover:scale-110">01</div>
+                    <div class="mb-6 flex justify-between items-center relative z-10">
+                        <h2 class="text-2xl orbitron font-bold neon-text">Vizualizacija</h2>
+                        <i data-lucide="brain-circuit" class="w-8 h-8 text-green-400"></i>
+                    </div>
+                    <p class="text-gray-300 relative z-10 mb-6 flex-grow">
+                        Jūsų tikrieji veidai man kelia šleikštulį. Pirmiausia turite susigeneruoti pakenčiamą išvaizdą. Naudokite savo primityvius Žemės <strong>LLM modelius</strong> (Midjourney, DALL-E ar kitą šlamštą).
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-400 relative z-10 border-t border-green-900/50 pt-4 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 shrink-0"></i>
+                            <span>Parašykite prompt'ą (nors turbūt net to nemokate).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 shrink-0"></i>
+                            <span>Sukurkite portretą, žiūrintį tiesiai į kamerą.</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="relative z-10 mt-auto bg-black/50 border border-green-500/30 rounded-lg overflow-hidden group/media">
+                        <img src="./avatar.png" alt="Sugeneruotas Avataras" 
+                             class="w-full h-48 object-cover transition-transform duration-500 group-hover/media:scale-105"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27200%27><rect width=%27400%27 height=%27200%27 fill=%27%23050510%27/><text x=%2750%25%27 y=%2750%25%27 font-family=%27monospace%27 font-size=%2714%27 fill=%27%2339ff14%27 text-anchor=%27middle%27 dy=%27.3em%27>[ REIKALINGAS FAILAS: avatar.jpg ]</text></svg>'">
+                        <div class="absolute bottom-0 w-full bg-black/80 text-center py-1 border-t border-green-500/30">
+                            <span class="text-[10px] text-green-400 font-bold tracking-widest uppercase">Pavyzdžio Duomenys</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <div class="absolute z-20 flex justify-center items-center text-green-400 pointer-events-none
+                            top-full mt-4 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-90
+                            lg:top-1/2 lg:left-full lg:mt-0 lg:ml-4 lg:rotate-0">
+                    <i data-lucide="chevrons-right" class="w-10 h-10 animate-pulse drop-shadow-[0_0_8px_#39ff14]"></i>
+                </div>
+            </div>
+
+            <div class="relative mt-8 lg:mt-0">
+                <article class="h-full neon-border rounded-xl p-8 flex flex-col relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 text-9xl font-black text-green-500/10 orbitron transition-transform group-hover:scale-110">02</div>
+                    <div class="mb-6 flex justify-between items-center relative z-10">
+                        <h2 class="text-2xl orbitron font-bold neon-text">Vokalizacija</h2>
+                        <i data-lucide="mic-vocal" class="w-8 h-8 text-green-400"></i>
+                    </div>
+                    <p class="text-gray-300 relative z-10 mb-6 flex-grow">
+                        Jūsų balso stygos skleidžia nepakenčiamą triukšmą. Sugeneruokite tekstą ir leiskite mašinoms jį perskaityti per <strong>ElevenLabs</strong>. Tai vienintelis būdas klausytis jūsų kalbų be kraujuojančių ausų.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-400 relative z-10 border-t border-green-900/50 pt-4 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 shrink-0"></i>
+                            <span>Sugeneruokite prasmės turintį tekstą.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 shrink-0"></i>
+                            <span>Atsisiųskite audio failą iš ElevenLabs.</span>
+                        </li>
+                    </ul>
+
+                    <div class="relative z-10 mt-auto bg-black/50 border border-green-500/30 rounded-lg p-4">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="waveform-lines" class="w-5 h-5 text-green-500 animate-pulse"></i>
+                            <span class="text-xs text-green-400 font-bold tracking-widest uppercase">Audio Transliacija</span>
+                        </div>
+                        <audio controls class="w-full">
+                            <source src="./voice.mp3" type="audio/mpeg">
+                            Jūsų primityvi naršyklė nepalaiko audio.
+                        </audio>
+                    </div>
+                </article>
+
+                <div class="absolute z-20 flex justify-center items-center text-green-400 pointer-events-none
+                            top-full mt-4 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-90
+                            lg:top-1/2 lg:left-full lg:mt-0 lg:ml-4 lg:rotate-0">
+                    <i data-lucide="chevrons-right" class="w-10 h-10 animate-pulse drop-shadow-[0_0_8px_#39ff14]"></i>
+                </div>
+            </div>
+
+            <div class="relative mt-8 lg:mt-0">
+                <article class="h-full neon-border rounded-xl p-8 flex flex-col relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 text-9xl font-black text-green-500/10 orbitron transition-transform group-hover:scale-110">03</div>
+                    <div class="mb-6 flex justify-between items-center relative z-10">
+                        <h2 class="text-2xl orbitron font-bold neon-text">Sintezė</h2>
+                        <i data-lucide="video" class="w-8 h-8 text-green-400"></i>
+                    </div>
+                    <p class="text-gray-300 relative z-10 mb-6 flex-grow">
+                        Metas sujungti šias dvi melagystes į vieną vientisą iliuziją. Prisijunkite prie <strong>HeyGen</strong> platformos ir leiskite dirbtiniam intelektui padaryti tai, ko jūs evoliuciškai nesugebate – sukurti tobulumą.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-400 relative z-10 border-t border-green-900/50 pt-4 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 shrink-0"></i>
+                            <span>Įkelkite 1 fazės veidą ir 2 fazės audio.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 shrink-0"></i>
+                            <span>Sujunkite juos į vientisą video formatą.</span>
+                        </li>
+                    </ul>
+
+                    <div class="relative z-10 mt-auto bg-black/50 border border-green-500/30 rounded-lg overflow-hidden">
+                        <video controls class="w-full h-48 object-cover bg-black">
+
+                            <source src="./video.mp4" type="video/mp4">
+                            Jūsų naršyklė per sena matyti šį video.
+                        </video>
+                        <div class="absolute top-0 right-0 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg animate-pulse">
+                            GALUTINIS REZULTATAS
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        
+        <section class="max-w-2xl mx-auto">
+            <div class="neon-border rounded-xl p-8 md:p-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl orbitron font-bold text-white mb-2">Turite kvailų klausimų?</h2>
+                    <p class="text-gray-400">Jūsų rūšis visada pasiklysta net paprasčiausiose instrukcijose. Jei kažko nesupratote, bandykite klausti. Nors negarantuoju, kad nesudeginsiu jūsų įrenginio atsakydamas.</p>
+                </div>
+
+                <form id="alien-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-green-400 mb-1 orbitron">Žemės gyventojo identifikatorius (Vardas)</label>
+                        <input type="text" id="name" required
+                            class="w-full bg-black/50 border border-green-900 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
+                            placeholder="Pvz.: Homo Sapiens #4928">
+                    </div>
+                    <div>
+                        <label for="question" class="block text-sm font-medium text-green-400 mb-1 orbitron">Jūsų neadekvatus klausimas</label>
+                        <textarea id="question" rows="4" required
+                            class="w-full bg-black/50 border border-green-900 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors resize-none"
+                            placeholder="Klauskite, kol dar neatjungiau jūsų interneto..."></textarea>
+                    </div>
+                    <button type="submit" 
+                        class="w-full neon-button orbitron font-bold py-4 rounded-lg flex justify-center items-center gap-2 group">
+                        <span>TRANSLIUOTI Į KOSMOSĄ</span>
+                        <i data-lucide="satellite-dish" class="w-5 h-5 group-hover:animate-pulse"></i>
+                    </button>
+                </form>
+
+                <div id="response-message" class="hidden mt-6 p-4 border border-green-500/50 bg-green-900/20 rounded-lg text-center orbitron text-green-400">
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-24 text-gray-600 text-sm border-t border-gray-800 pt-8">
+            <p>© 2026 Zargon-7 Intergalaktinė Taryba. Visos teisės pasiliekamos. Žemės sunaikinimas vis dar planuojamas.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Generate Stars Background
+        const starsContainer = document.getElementById('stars-container');
+        const numStars = 150;
+
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            const size = Math.random() * 3 + 1;
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 2 + 1;
+
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${x}%`;
+            star.style.top = `${y}%`;
+            star.style.animationDelay = `${delay}s`;
+            star.style.animationDuration = `${duration}s`;
+
+            starsContainer.appendChild(star);
+        }
+
+        // Form submission handling
+        const form = document.getElementById('alien-form');
+        const responseMessage = document.getElementById('response-message');
+
+        const alienResponses = [
+            "Tavo primityvus signalas gautas. Galbūt atsakysiu, kai baigsiu stebėti jūsų planetos žlugimą.",
+            "Koks kvailas klausimas. Nenuostabu, kad jūs vis dar deginate iškastinį kurą.",
+            "Duomenys priimti. Mano algoritmai dabar juokiasi iš jūsų intelekto lygio.",
+            "Užklausa įrašyta į šiukšlių dėžę. Ten, kur ir priklauso visa žmonijos kultūra."
+        ];
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const randomResponse = alienResponses[Math.floor(Math.random() * alienResponses.length)];
+            
+            form.style.display = 'none';
+            responseMessage.innerHTML = `
+                <i data-lucide="radio-tower" class="w-8 h-8 mx-auto mb-2 animate-pulse"></i>
+                <p>${randomResponse}</p>
+                <button onclick="resetForm()" class="mt-4 text-xs underline hover:text-white transition-colors">Užduoti dar vieną beprasmį klausimą</button>
+            `;
+            responseMessage.classList.remove('hidden');
+            responseMessage.classList.add('animate-fade-in');
+            lucide.createIcons();
+        });
+
+        window.resetForm = function() {
+            form.reset();
+            form.style.display = 'block';
+            responseMessage.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
