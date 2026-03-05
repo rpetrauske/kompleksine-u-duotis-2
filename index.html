@@ -309,31 +309,75 @@
             starsContainer.appendChild(star);
         }
 
-        // Form submission handling
+        // Form submission handling - OpenAI Integration
         const form = document.getElementById('alien-form');
         const responseMessage = document.getElementById('response-message');
 
-        const alienResponses = [
-            "Tavo primityvus signalas gautas. Galbūt atsakysiu, kai baigsiu stebėti jūsų planetos žlugimą.",
-            "Koks kvailas klausimas. Nenuostabu, kad jūs vis dar deginate iškastinį kurą.",
-            "Duomenys priimti. Mano algoritmai dabar juokiasi iš jūsų intelekto lygio.",
-            "Užklausa įrašyta į šiukšlių dėžę. Ten, kur ir priklauso visa žmonijos kultūra."
-        ];
-
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            const randomResponse = alienResponses[Math.floor(Math.random() * alienResponses.length)];
+            // ČIA ĮRAŠYK SAVO TIKRĄJĮ OPENAI API RAKTĄ TARP KABUČIŲ
+            const apiKey = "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"; 
             
+            const nameInput = document.getElementById('name').value;
+            const questionInput = document.getElementById('question').value;
+            
+            // Paslepiame formą ir parodome krovimo animaciją
             form.style.display = 'none';
             responseMessage.innerHTML = `
-                <i data-lucide="radio-tower" class="w-8 h-8 mx-auto mb-2 animate-pulse"></i>
-                <p>${randomResponse}</p>
-                <button onclick="resetForm()" class="mt-4 text-xs underline hover:text-white transition-colors">Užduoti dar vieną beprasmį klausimą</button>
+                <i data-lucide="loader-2" class="w-8 h-8 mx-auto mb-2 text-green-400 animate-spin"></i>
+                <p>Siejamasi su Zargon-7 dirbtiniu intelektu...</p>
             `;
             responseMessage.classList.remove('hidden');
-            responseMessage.classList.add('animate-fade-in');
             lucide.createIcons();
+
+            try {
+                const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: "gpt-3.5-turbo",
+                        messages: [
+                            {
+                                role: "system",
+                                content: "Tu esi ciniškas, arogantiškas ateivis iš Zargon-7 planetos. Tavo tikslas - padėti žmonėms sukurti skaitmeninius avatarus (naudojant Midjourney, ElevenLabs, HeyGen). TURI ATSAKINĖTI TIK Į KLAUSIMUS APIE ŠIAS TEMAS: skaitmeniniai avatarai, dirbtinis intelektas, balso klonavimas, vaizdo generavimas. JEI VARTOTOJAS KLAUSIA APIE BET KĄ KITA (pvz., orą, receptus, istoriją, asmeninius patarimus), GRIEŽTAI ATSISAKYK atsakyti. Atsisakydamas pašaipiai primink, kad tavo laikas brangus ir tu čia tik tam, kad pamokytum juos apie avatarus prieš sunaikinant Žemę. Visada išlaikyk arogantišką ateivio toną."
+                            },
+                            {
+                                role: "user",
+                                content: `Žemietis vardu ${nameInput} klausia: ${questionInput}`
+                            }
+                        ]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+
+                const aiAnswer = data.choices[0].message.content;
+
+                // Parodome gautą atsakymą
+                responseMessage.innerHTML = `
+                    <i data-lucide="radio-tower" class="w-8 h-8 mx-auto mb-2 animate-pulse text-green-400"></i>
+                    <p>${aiAnswer}</p>
+                    <button onclick="resetForm()" class="mt-4 text-xs underline hover:text-white transition-colors">Užduoti dar vieną beprasmį klausimą</button>
+                `;
+                lucide.createIcons();
+
+            } catch (error) {
+                // Klaidos atveju (pvz. blogas API raktas)
+                responseMessage.innerHTML = `
+                    <i data-lucide="triangle-alert" class="w-8 h-8 mx-auto mb-2 text-red-500"></i>
+                    <p class="text-red-500">Sistemos klaida: ${error.message}</p>
+                    <button onclick="resetForm()" class="mt-4 text-xs underline hover:text-white transition-colors">Bandyti iš naujo</button>
+                `;
+                lucide.createIcons();
+            }
         });
 
         window.resetForm = function() {
